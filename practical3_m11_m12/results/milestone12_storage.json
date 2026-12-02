@@ -1,0 +1,437 @@
+{
+  "atomicity": {
+    "healthy_write": {
+      "ok": true,
+      "latency_ms": 218.0,
+      "phases_ms": {
+        "allocate_ms": 26.4,
+        "pipeline_ms": 85.4,
+        "prepare_ms": 27.1,
+        "commit_ms": 26.7,
+        "complete_ms": 51.7
+      },
+      "replicas_written": 12,
+      "tiers_used": [
+        "cloud",
+        "core",
+        "edge",
+        "ran"
+      ]
+    },
+    "read_back_identical": true,
+    "kill_replica_midwrite": {
+      "files_attempted": 10,
+      "files_committed": 10,
+      "aborted_2pc_rounds": 7,
+      "retries_used": 7,
+      "visible_in_namespace": 10,
+      "staged_blocks_left_on_survivors": {
+        "edge-1": 0,
+        "ran-1": 0,
+        "core-1": 0,
+        "cloud-1": 0
+      },
+      "any_partial_file_visible": false
+    },
+    "silent_corruption": {
+      "corrupted_block_on": "edge-1",
+      "read_still_correct": true,
+      "bad_replica_detected_and_failed_over": 1,
+      "replicas_after_report": 2,
+      "replicas_after_repair": 3,
+      "repair": {
+        "under_replicated_blocks": 2,
+        "blocks_repaired": 2,
+        "blocks_lost": 0,
+        "bytes_copied": 131072,
+        "seconds": 0.064
+      }
+    }
+  },
+  "write_path": [
+    {
+      "standby_journal": true,
+      "size_kb": 16,
+      "replication": 1,
+      "mean_total_ms": 78.5,
+      "allocate_ms": 25.8,
+      "pipeline_ms": 0.8,
+      "prepare_ms": 0.2,
+      "commit_ms": 0.1,
+      "complete_ms": 51.5,
+      "throughput_mb_per_s": 0.2
+    },
+    {
+      "standby_journal": true,
+      "size_kb": 16,
+      "replication": 3,
+      "mean_total_ms": 166.9,
+      "allocate_ms": 25.6,
+      "pipeline_ms": 37.2,
+      "prepare_ms": 26.3,
+      "commit_ms": 26.0,
+      "complete_ms": 51.7,
+      "throughput_mb_per_s": 0.09
+    },
+    {
+      "standby_journal": true,
+      "size_kb": 64,
+      "replication": 1,
+      "mean_total_ms": 79.2,
+      "allocate_ms": 25.6,
+      "pipeline_ms": 1.5,
+      "prepare_ms": 0.3,
+      "commit_ms": 0.2,
+      "complete_ms": 51.3,
+      "throughput_mb_per_s": 0.79
+    },
+    {
+      "standby_journal": true,
+      "size_kb": 64,
+      "replication": 3,
+      "mean_total_ms": 169.6,
+      "allocate_ms": 25.6,
+      "pipeline_ms": 40.2,
+      "prepare_ms": 26.3,
+      "commit_ms": 26.1,
+      "complete_ms": 51.4,
+      "throughput_mb_per_s": 0.37
+    },
+    {
+      "standby_journal": true,
+      "size_kb": 256,
+      "replication": 1,
+      "mean_total_ms": 82.3,
+      "allocate_ms": 25.6,
+      "pipeline_ms": 4.4,
+      "prepare_ms": 0.6,
+      "commit_ms": 0.2,
+      "complete_ms": 51.3,
+      "throughput_mb_per_s": 3.04
+    },
+    {
+      "standby_journal": true,
+      "size_kb": 256,
+      "replication": 3,
+      "mean_total_ms": 173.5,
+      "allocate_ms": 25.7,
+      "pipeline_ms": 43.4,
+      "prepare_ms": 26.7,
+      "commit_ms": 26.0,
+      "complete_ms": 51.4,
+      "throughput_mb_per_s": 1.44
+    },
+    {
+      "standby_journal": true,
+      "size_kb": 1024,
+      "replication": 1,
+      "mean_total_ms": 96.0,
+      "allocate_ms": 25.8,
+      "pipeline_ms": 15.9,
+      "prepare_ms": 1.6,
+      "commit_ms": 0.4,
+      "complete_ms": 51.3,
+      "throughput_mb_per_s": 10.41
+    },
+    {
+      "standby_journal": true,
+      "size_kb": 1024,
+      "replication": 3,
+      "mean_total_ms": 232.3,
+      "allocate_ms": 25.8,
+      "pipeline_ms": 99.2,
+      "prepare_ms": 28.5,
+      "commit_ms": 26.2,
+      "complete_ms": 51.7,
+      "throughput_mb_per_s": 4.31
+    },
+    {
+      "standby_journal": false,
+      "size_kb": 16,
+      "replication": 3,
+      "mean_total_ms": 151.9,
+      "allocate_ms": 25.8,
+      "pipeline_ms": 40.9,
+      "prepare_ms": 33.2,
+      "commit_ms": 26.2,
+      "complete_ms": 25.7,
+      "throughput_mb_per_s": 0.1
+    },
+    {
+      "standby_journal": false,
+      "size_kb": 64,
+      "replication": 3,
+      "mean_total_ms": 148.6,
+      "allocate_ms": 26.2,
+      "pipeline_ms": 43.7,
+      "prepare_ms": 26.7,
+      "commit_ms": 26.2,
+      "complete_ms": 25.7,
+      "throughput_mb_per_s": 0.42
+    },
+    {
+      "standby_journal": false,
+      "size_kb": 256,
+      "replication": 3,
+      "mean_total_ms": 153.0,
+      "allocate_ms": 25.7,
+      "pipeline_ms": 48.7,
+      "prepare_ms": 26.6,
+      "commit_ms": 26.0,
+      "complete_ms": 25.7,
+      "throughput_mb_per_s": 1.63
+    },
+    {
+      "standby_journal": false,
+      "size_kb": 1024,
+      "replication": 3,
+      "mean_total_ms": 218.4,
+      "allocate_ms": 26.1,
+      "pipeline_ms": 110.5,
+      "prepare_ms": 27.6,
+      "commit_ms": 27.4,
+      "complete_ms": 25.9,
+      "throughput_mb_per_s": 4.58
+    }
+  ],
+  "read_ablation": [
+    {
+      "configuration": "baseline: random placement, no caches",
+      "mean_ms": 29.32,
+      "p50_ms": 31.02,
+      "p95_ms": 32.19,
+      "p99_ms": 34.58,
+      "jitter_ms": 2.48,
+      "reads": 160,
+      "failed": 0,
+      "served_at_edge_percent": 97.5,
+      "served_on_this_node_percent": 49.4,
+      "bytes_from_core_or_cloud_mb": 0.25,
+      "namenode_lookups": 240,
+      "meta_cache_hits": 0
+    },
+    {
+      "configuration": "+ edge-aware placement",
+      "mean_ms": 28.47,
+      "p50_ms": 27.14,
+      "p95_ms": 32.21,
+      "p99_ms": 33.2,
+      "jitter_ms": 2.25,
+      "reads": 160,
+      "failed": 0,
+      "served_at_edge_percent": 100.0,
+      "served_on_this_node_percent": 68.8,
+      "bytes_from_core_or_cloud_mb": 0.0,
+      "namenode_lookups": 240,
+      "meta_cache_hits": 0
+    },
+    {
+      "configuration": "+ metadata cache only",
+      "mean_ms": 3.56,
+      "p50_ms": 5.41,
+      "p95_ms": 6.28,
+      "p99_ms": 8.66,
+      "jitter_ms": 2.48,
+      "reads": 160,
+      "failed": 0,
+      "served_at_edge_percent": 97.5,
+      "served_on_this_node_percent": 49.4,
+      "bytes_from_core_or_cloud_mb": 0.25,
+      "namenode_lookups": 12,
+      "meta_cache_hits": 228
+    },
+    {
+      "configuration": "+ edge block cache + metadata cache",
+      "mean_ms": 0.97,
+      "p50_ms": 0.92,
+      "p95_ms": 1.39,
+      "p99_ms": 2.91,
+      "jitter_ms": 0.38,
+      "reads": 160,
+      "failed": 0,
+      "served_at_edge_percent": 100.0,
+      "served_on_this_node_percent": 100.0,
+      "bytes_from_core_or_cloud_mb": 0.0,
+      "namenode_lookups": 12,
+      "meta_cache_hits": 228
+    },
+    {
+      "configuration": "+ adaptive replication (replica at the hot edge)",
+      "mean_ms": 4.34,
+      "p50_ms": 0.98,
+      "p95_ms": 26.68,
+      "p99_ms": 31.36,
+      "jitter_ms": 7.36,
+      "reads": 160,
+      "failed": 0,
+      "served_at_edge_percent": 100.0,
+      "served_on_this_node_percent": 68.8,
+      "bytes_from_core_or_cloud_mb": 0.0,
+      "namenode_lookups": 24,
+      "meta_cache_hits": 216
+    },
+    {
+      "configuration": "PROPOSED (adopted): placement + edge cache + metadata cache",
+      "mean_ms": 0.89,
+      "p50_ms": 0.88,
+      "p95_ms": 1.22,
+      "p99_ms": 1.75,
+      "jitter_ms": 0.21,
+      "reads": 160,
+      "failed": 0,
+      "served_at_edge_percent": 100.0,
+      "served_on_this_node_percent": 100.0,
+      "bytes_from_core_or_cloud_mb": 0.0,
+      "namenode_lookups": 12,
+      "meta_cache_hits": 228
+    },
+    {
+      "configuration": "all four incl. adaptive replication (rejected)",
+      "mean_ms": 2.94,
+      "p50_ms": 0.92,
+      "p95_ms": 26.63,
+      "p99_ms": 27.03,
+      "jitter_ms": 6.82,
+      "reads": 160,
+      "failed": 0,
+      "served_at_edge_percent": 100.0,
+      "served_on_this_node_percent": 100.0,
+      "bytes_from_core_or_cloud_mb": 0.0,
+      "namenode_lookups": 24,
+      "meta_cache_hits": 216
+    }
+  ],
+  "placement_r1": [
+    {
+      "policy": "random",
+      "files": 30,
+      "mean_ms": 10.87,
+      "p95_ms": 29.07,
+      "served_by_tier_percent": {
+        "edge": 50.0,
+        "cloud": 16.7,
+        "core": 20.0,
+        "ran": 13.3
+      }
+    },
+    {
+      "policy": "edge_aware",
+      "files": 30,
+      "mean_ms": 0.87,
+      "p95_ms": 1.03,
+      "served_by_tier_percent": {
+        "edge": 100.0
+      }
+    }
+  ],
+  "replication_vs_loss": [
+    {
+      "replication": 1,
+      "files": 24,
+      "one_node_down": {
+        "readable": 21,
+        "unreadable": 3
+      },
+      "two_nodes_down": {
+        "readable": 14,
+        "unreadable": 10
+      }
+    },
+    {
+      "replication": 2,
+      "files": 24,
+      "one_node_down": {
+        "readable": 24,
+        "unreadable": 0
+      },
+      "two_nodes_down": {
+        "readable": 21,
+        "unreadable": 3
+      }
+    },
+    {
+      "replication": 3,
+      "files": 24,
+      "one_node_down": {
+        "readable": 24,
+        "unreadable": 0
+      },
+      "two_nodes_down": {
+        "readable": 24,
+        "unreadable": 0
+      }
+    }
+  ],
+  "re_replication": {
+    "victim": "edge-1",
+    "files": 30,
+    "blocks_under_replicated_after_crash": 30,
+    "under_replicated_blocks": 30,
+    "blocks_repaired": 30,
+    "blocks_lost": 0,
+    "bytes_copied": 1966080,
+    "seconds": 0.833,
+    "seconds_until_full_replication": 0.861,
+    "under_replicated_after_repair": 0,
+    "files_readable_afterwards": 30,
+    "audit": {
+      "files": 30,
+      "replicas_ok": 90,
+      "replicas_bad": 0,
+      "blocks_with_no_live_replica": 0
+    },
+    "repair_throughput_mb_per_s": 2.36
+  },
+  "namenode_failover": [
+    {
+      "standby_journal": true,
+      "crash_to_detection_s": 0.213,
+      "crash_to_namenode_restored_s": 0.217,
+      "new_leader": "core-1",
+      "requests_after_crash": 41,
+      "failed_after_crash": 0,
+      "failed_reads": 0,
+      "reads_after_crash": 27,
+      "max_request_latency_after_crash_ms": 285.1,
+      "median_request_latency_before_crash_ms": 26.6,
+      "pre_crash_files_still_in_namespace": 12,
+      "pre_crash_files": 12,
+      "errors": {}
+    },
+    {
+      "standby_journal": false,
+      "crash_to_detection_s": 0.219,
+      "crash_to_namenode_restored_s": 0.223,
+      "new_leader": "core-1",
+      "requests_after_crash": 41,
+      "failed_after_crash": 27,
+      "failed_reads": 27,
+      "reads_after_crash": 27,
+      "max_request_latency_after_crash_ms": 459.9,
+      "median_request_latency_before_crash_ms": 26.8,
+      "pre_crash_files_still_in_namespace": 0,
+      "pre_crash_files": 12,
+      "errors": {
+        "locate failed: FileNotFoundError: /cdr/pre-10": 4,
+        "locate failed: FileNotFoundError: /cdr/pre-11": 4,
+        "locate failed: FileNotFoundError: /cdr/pre-1": 4,
+        "locate failed: FileNotFoundError: /cdr/pre-2": 3,
+        "locate failed: FileNotFoundError: /cdr/pre-4": 3,
+        "locate failed: FileNotFoundError: /cdr/pre-5": 3,
+        "locate failed: FileNotFoundError: /cdr/pre-7": 3,
+        "locate failed: FileNotFoundError: /cdr/pre-8": 3
+      }
+    }
+  ],
+  "parameters": {
+    "seed": 12,
+    "block_size_kib": 64,
+    "replication": 3,
+    "simulated_rtt_ms": {
+      "edge": 2,
+      "ran": 5,
+      "core": 10,
+      "cloud": 25
+    }
+  }
+}
