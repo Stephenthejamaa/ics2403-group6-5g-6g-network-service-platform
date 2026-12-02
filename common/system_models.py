@@ -36,7 +36,8 @@ import time
 from common.communication import send_message
 from common.workload_generator import generate_workload
 
-TIER_OF = {"edge-1": "edge", "edge-2": "edge", "ran-1": "ran", "core-1": "core", "cloud-1": "cloud"}
+TIER_OF = {"edge-1": "edge", "edge-2": "edge", "ran-1": "ran", "core-1": "core", "cloud-1": "cloud",
+           "edge-3": "edge", "edge-4": "edge", "edge-5": "edge", "edge-6": "edge"}   # [M12] extra edges in scaled topologies
 SIM_RTT_MS = {"edge": 2, "ran": 5, "core": 10, "cloud": 25}                      # simulated network distance
 COST_PER_VCPU_HOUR = {"edge": 0.060, "ran": 0.045, "core": 0.035, "cloud": 0.025}  # ASSUMED $ per vCPU-hour
 TRANSPORT_COST_PER_1K = {"edge": 0.02, "ran": 0.05, "core": 0.10, "cloud": 0.25}   # ASSUMED $ per 1,000 requests
