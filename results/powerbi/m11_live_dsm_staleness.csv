@@ -1,0 +1,4 @@
+mode,writes,reads,stale_reads,stale_read_rate,max_versions_behind,converged_after_ms
+none,267,54807,0,0.0,0,47.4
+invalidate,80,38900,0,0.0,0,0.7
+update,256,48402,10447,0.2158,14,11.7

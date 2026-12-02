@@ -1,0 +1,7 @@
+replication,scenario,files,unreadable,readable,unreadable_percent
+1,one_node_down,24,3,21,12.5
+1,two_nodes_down,24,10,14,41.7
+2,one_node_down,24,0,24,0.0
+2,two_nodes_down,24,3,21,12.5
+3,one_node_down,24,0,24,0.0
+3,two_nodes_down,24,0,24,0.0

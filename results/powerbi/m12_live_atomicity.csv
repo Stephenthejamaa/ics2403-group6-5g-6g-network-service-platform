@@ -1,0 +1,3 @@
+test,attempted,succeeded,aborted_rounds,leftover_staged_blocks,partial_files_visible
+replica killed mid-write,10,10,7,0,False
+silent corruption of one replica,1,1,0,0,False

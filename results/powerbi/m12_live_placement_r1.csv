@@ -1,0 +1,3 @@
+policy,mean_ms,p95_ms,files,served_edge_percent,served_cloud_percent,served_core_percent,served_ran_percent
+random,10.87,29.07,30,50.0,16.7,20.0,13.3
+edge_aware,0.87,1.03,30,100.0,,,

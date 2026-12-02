@@ -58,3 +58,41 @@ def run_distributed_aggregation(pdf: pd.DataFrame, group_cols, agg_exprs, n_part
         return result.toPandas()
     finally:
         spark.stop()
+
+
+# =============================================================================
+# [Practical 3] Grouped pandas jobs: Spark distributes the GROUPS, the same Python function runs on each group
+# =============================================================================
+
+def run_grouped_pandas(pdf, keys, func, schema_ddl, n_partitions=8, engine="auto", app_name="5g6g-platform-batch-layer"):
+    """
+    Runs func(group_dataframe) -> DataFrame once per group of `keys`.
+
+      engine "spark"   : sdf.groupBy(keys).applyInPandas(func, schema_ddl)  (Apache Spark, local[*])
+      engine "pandas"  : pdf.groupby(keys).apply(func)                       (identical function, single process)
+      engine "auto"    : Spark if pyspark is importable AND works, otherwise pandas (the reason is printed)
+
+    The SAME function is used by both engines, so the pandas path is a faithful reference implementation of the
+    Spark job. Returns (result_dataframe, engine_actually_used).
+    """
+    import os
+    import sys
+    import pandas as pd
+    if engine in ("auto", "spark"):
+        try:
+            import pyspark  # noqa: F401
+            root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+            os.environ["PYTHONPATH"] = root + os.pathsep + os.environ.get("PYTHONPATH", "")   # so Spark workers can import common/
+            spark = get_spark_session(app_name)
+            try:
+                sdf = spark.createDataFrame(pdf).repartition(n_partitions, *keys)
+                out = sdf.groupBy(*keys).applyInPandas(func, schema=schema_ddl).toPandas()
+                return out, "spark"
+            finally:
+                spark.stop()
+        except Exception as e:
+            if engine == "spark":
+                raise
+            print(f"[BATCH] Spark not usable here ({type(e).__name__}: {str(e)[:80]}) -- using the pandas reference engine", file=sys.stderr)
+    parts = [func(g.reset_index(drop=True)) for _, g in pdf.groupby(list(keys), sort=True)]
+    return pd.concat(parts, ignore_index=True), "pandas"

@@ -1,0 +1,3 @@
+standby_journal,crash_to_detection_s,crash_to_namenode_restored_s,new_leader,requests_after_crash,failed_after_crash,failed_reads,reads_after_crash,max_request_latency_after_crash_ms,median_request_latency_before_crash_ms,pre_crash_files_still_in_namespace,pre_crash_files
+True,0.213,0.217,core-1,41,0,0,27,285.1,26.6,12,12
+False,0.219,0.223,core-1,41,27,27,27,459.9,26.8,0,12

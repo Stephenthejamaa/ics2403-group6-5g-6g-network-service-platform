@@ -1,0 +1,4 @@
+event,outcome,milliseconds
+server crashed,RpcUnavailable,61.1
+failover to a replica,answered,61.8
+first call after restart,answered,0.5

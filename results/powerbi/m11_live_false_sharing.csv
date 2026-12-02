@@ -1,0 +1,5 @@
+page_size_keys,objects_share_a_page,wall_s,reader_mean_ms,reader_p95_ms,reader_ops,read_misses_on_A,read_hits_on_A,invalidations_sent,pages_transferred,internode_messages
+1,False,0.327,0.225,0.395,242,0,242,0,0,120
+2,True,2.582,1.443,10.764,1008,120,888,120,120,360
+8,True,2.582,1.491,10.862,988,120,868,120,120,360
+64,True,2.66,1.562,11.358,990,120,870,120,120,360

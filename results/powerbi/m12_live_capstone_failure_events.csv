@@ -1,0 +1,15 @@
+factor,level,system,node,t_detected,repair,t_redundancy_restored,t_restarted,t_readmitted,t_nn_restored,new_leader
+failures,1,baseline,core-1,0.27,"{""under_replicated_blocks"": 32, ""blocks_repaired"": 32, ""blocks_lost"": 0, ""bytes_copied"": 2097152, ""seconds"": 1.09}",1.41,1.517,1.649,,
+failures,1,proposed,core-1,0.267,"{""under_replicated_blocks"": 25, ""blocks_repaired"": 25, ""blocks_lost"": 0, ""bytes_copied"": 1638400, ""seconds"": 0.844}",1.142,1.257,1.386,,
+failures,2,baseline,core-1,0.292,"{""under_replicated_blocks"": 23, ""blocks_repaired"": 23, ""blocks_lost"": 0, ""bytes_copied"": 1507328, ""seconds"": 0.779}",1.1,1.207,1.356,,
+failures,2,baseline,ran-1,0.239,"{""under_replicated_blocks"": 33, ""blocks_repaired"": 33, ""blocks_lost"": 0, ""bytes_copied"": 2228224, ""seconds"": 1.142}",1.407,1.516,1.692,,
+failures,2,proposed,core-1,0.282,"{""under_replicated_blocks"": 21, ""blocks_repaired"": 21, ""blocks_lost"": 0, ""bytes_copied"": 1376256, ""seconds"": 0.654}",0.988,1.004,1.159,,
+failures,2,proposed,ran-1,0.247,"{""under_replicated_blocks"": 28, ""blocks_repaired"": 28, ""blocks_lost"": 0, ""bytes_copied"": 1835008, ""seconds"": 0.982}",1.256,1.362,1.509,,
+failures,4,baseline,core-1,0.274,"{""under_replicated_blocks"": 17, ""blocks_repaired"": 17, ""blocks_lost"": 0, ""bytes_copied"": 1114112, ""seconds"": 0.616}",0.926,1.032,1.163,,
+failures,4,baseline,ran-1,0.218,"{""under_replicated_blocks"": 21, ""blocks_repaired"": 21, ""blocks_lost"": 0, ""bytes_copied"": 1376256, ""seconds"": 0.656}",0.912,0.928,1.057,,
+failures,4,baseline,cloud-1,0.204,"{""under_replicated_blocks"": 14, ""blocks_repaired"": 14, ""blocks_lost"": 0, ""bytes_copied"": 917504, ""seconds"": 0.202}",0.422,0.528,0.645,0.209,core-1
+failures,4,baseline,ran-1,0.283,"{""under_replicated_blocks"": 12, ""blocks_repaired"": 12, ""blocks_lost"": 0, ""bytes_copied"": 786432, ""seconds"": 0.4}",0.721,0.827,0.966,,
+failures,4,proposed,core-1,0.22,"{""under_replicated_blocks"": 13, ""blocks_repaired"": 13, ""blocks_lost"": 0, ""bytes_copied"": 851968, ""seconds"": 0.47}",0.72,0.835,0.978,,
+failures,4,proposed,ran-1,0.249,"{""under_replicated_blocks"": 25, ""blocks_repaired"": 25, ""blocks_lost"": 0, ""bytes_copied"": 1638400, ""seconds"": 0.853}",1.128,1.236,1.382,,
+failures,4,proposed,cloud-1,0.267,"{""under_replicated_blocks"": 19, ""blocks_repaired"": 19, ""blocks_lost"": 0, ""bytes_copied"": 1245184, ""seconds"": 0.282}",0.567,0.674,0.8,0.274,core-1
+failures,4,proposed,ran-1,0.205,"{""under_replicated_blocks"": 4, ""blocks_repaired"": 4, ""blocks_lost"": 0, ""bytes_copied"": 262144, ""seconds"": 0.154}",0.397,0.503,0.668,,
