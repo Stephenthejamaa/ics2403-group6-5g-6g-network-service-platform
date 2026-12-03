@@ -807,3 +807,283 @@ def run_naming_batch_layer(n_rows: int = 100_000, seed: int = 10101, live: dict 
                 "dns_ttl_tradeoff": ttl_pdf.to_dict(orient="records"), "scalability": scal.to_dict(orient="records")}
     finally:
         spark.stop()
+
+
+# =============================================================================
+# PRACTICAL 3 (Milestones 11 and 12)
+# =============================================================================
+# Same Lambda-architecture pattern. Each job is a function run ONCE PER GROUP by common.spark_utils.run_grouped_pandas:
+# Apache Spark distributes the groups (applyInPandas); the identical function is the pandas reference engine.
+
+SEM_SCHEMA = ("fault string, loss_rate double, semantics string, calls long, success_rate double, "
+              "applied_per_call double, overcount_rate double, lost_rate double, mean_attempts double")
+MAX_ATTEMPTS = 5
+
+
+def _semantics_group(g):
+    """One (fault, loss rate) cell: replay every call under maybe / at-least-once / at-most-once."""
+    p, fault = float(g["loss_rate"].iloc[0]), g["fault"].iloc[0]
+    ur = g[[f"ur{i}" for i in range(MAX_ATTEMPTS)]].to_numpy()
+    up = g[[f"up{i}" for i in range(MAX_ATTEMPTS)]].to_numpy()
+    p_req = p if fault == "request_lost" else 0.0
+    p_rep = p if fault == "reply_lost" else 0.0
+    executed = ur >= p_req                                     # the request reached the server and ran
+    done = executed & (up >= p_rep)                            # ... and the reply came back
+    first = np.where(done.any(axis=1), done.argmax(axis=1), MAX_ATTEMPTS)
+    n = len(g)
+    rows = []
+    for sem in ("maybe", "at_least_once", "at_most_once"):
+        if sem == "maybe":
+            attempts = np.ones(n, dtype=int)
+            success = done[:, 0]
+            applied = executed[:, 0].astype(int)
+        else:
+            attempts = np.minimum(first + 1, MAX_ATTEMPTS)
+            success = first < MAX_ATTEMPTS
+            mask = np.arange(MAX_ATTEMPTS)[None, :] < attempts[:, None]
+            applied = (executed & mask).sum(axis=1) if sem == "at_least_once" else (executed & mask).any(axis=1).astype(int)
+        rows.append({"fault": fault, "loss_rate": p, "semantics": sem, "calls": n,
+                     "success_rate": float(success.mean()), "applied_per_call": float(applied.mean()),
+                     "overcount_rate": float((applied > 1).mean()), "lost_rate": float((applied == 0).mean()),
+                     "mean_attempts": float(attempts.mean())})
+    return pd.DataFrame(rows)
+
+
+DSM_SCHEMA = ("read_ratio double, protocol string, page long, reads long, hits long, writes long, "
+              "invalidations long, updates long")
+
+
+def _dsm_group(g):
+    """One page: replay its operations (in time order) under the three coherence protocols."""
+    g = g.sort_values("ts")
+    nodes, writes = g["node"].to_numpy(), g["is_write"].to_numpy()
+    out = []
+    for proto in ("none", "invalidate", "update"):
+        copyset, reads, hits, wr, inv, upd = set(), 0, 0, 0, 0, 0
+        for node, w in zip(nodes, writes):
+            node = int(node)
+            if w:
+                wr += 1
+                if proto == "invalidate":
+                    inv += len(copyset)
+                    copyset = set()
+                elif proto == "update":
+                    upd += len(copyset - {node})
+            else:
+                reads += 1
+                if proto != "none":
+                    if node in copyset:
+                        hits += 1
+                    else:
+                        copyset.add(node)
+        out.append({"read_ratio": float(g["read_ratio"].iloc[0]), "protocol": proto, "page": int(g["page"].iloc[0]),
+                    "reads": reads, "hits": hits, "writes": wr, "invalidations": inv, "updates": upd})
+    return pd.DataFrame(out)
+
+
+def run_rpc_dsm_batch_layer(n_rows: int = 100_000, seed: int = 11011, live: dict = None, engine: str = "auto") -> dict:
+    """
+    [BATCH LAYER - Milestone 11]
+
+    JOB 1 - RPC call semantics at scale. 100,000 non-idempotent calls, each given 5 attempts' worth of random draws.
+            Two kinds of message loss (request lost / reply lost) x 7 loss rates (0 - 50%). Every call is replayed under
+            maybe / at-least-once / at-most-once: how often does the effect happen twice, or not at all?
+
+    JOB 2 - DSM coherence at scale. 100,000 operations per read ratio (50 / 90 / 99% reads) over 500 pages (Zipf-popular)
+            from 8 nodes. Each page's operation sequence is replayed under no-cache / write-invalidate / write-update:
+            cache hit rate, invalidation and update messages; mean operation latency from the LIVE per-operation costs.
+    """
+    from common.spark_utils import run_grouped_pandas
+    live = live or {}
+    c_miss, c_hit = live.get("remote_read_ms", 12.0), live.get("cache_hit_ms", 0.1)
+    c_write = live.get("write_ms", {"none": 11.0, "invalidate": 25.0, "update": 12.0})
+    rng = np.random.default_rng(seed)
+
+    calls = pd.DataFrame({"call_id": np.arange(n_rows)})
+    for i in range(MAX_ATTEMPTS):
+        calls[f"ur{i}"] = rng.random(n_rows).astype("float32")
+        calls[f"up{i}"] = rng.random(n_rows).astype("float32")
+    params = pd.DataFrame([{"fault": f, "loss_rate": float(p)} for f in ("reply_lost", "request_lost")
+                           for p in (0.0, 0.01, 0.05, 0.1, 0.2, 0.3, 0.5)])
+    cross = calls.merge(params, how="cross")
+    sem, eng1 = run_grouped_pandas(cross, ["fault", "loss_rate"], _semantics_group, SEM_SCHEMA, engine=engine,
+                                   app_name="5g6g-platform-m11-semantics-batch")
+    sem = sem.sort_values(["fault", "semantics", "loss_rate"]).reset_index(drop=True)
+
+    n_pages, n_nodes = 500, 8
+    p = 1.0 / np.arange(1, n_pages + 1) ** 1.1
+    p /= p.sum()
+    frames = []
+    for ratio in (0.5, 0.9, 0.99):
+        frames.append(pd.DataFrame({"read_ratio": ratio, "ts": rng.uniform(0, 600, n_rows),
+                                    "node": rng.integers(0, n_nodes, n_rows), "page": rng.choice(n_pages, n_rows, p=p),
+                                    "is_write": (rng.random(n_rows) >= ratio).astype(int)}))
+    trace = pd.concat(frames, ignore_index=True)
+    per_page, eng2 = run_grouped_pandas(trace, ["read_ratio", "page"], _dsm_group, DSM_SCHEMA, engine=engine,
+                                        app_name="5g6g-platform-m11-dsm-batch")
+    agg = per_page.groupby(["read_ratio", "protocol"], as_index=False)[["reads", "hits", "writes", "invalidations", "updates"]].sum()
+    agg["ops"] = agg["reads"] + agg["writes"]
+    agg["hit_rate"] = (agg["hits"] / agg["reads"]).round(4)
+    agg["remote_messages_per_op"] = ((agg["reads"] - agg["hits"] + agg["writes"] + agg["invalidations"] + agg["updates"]) / agg["ops"]).round(4)
+    agg["mean_latency_ms"] = agg.apply(lambda r: round(((r["reads"] - r["hits"]) * c_miss + r["hits"] * c_hit
+                                                         + r["writes"] * c_write.get(r["protocol"], 12.0)) / r["ops"], 3), axis=1)
+    agg["invalidations_per_write"] = (agg["invalidations"] / agg["writes"].replace(0, np.nan)).round(3).fillna(0.0)
+    return {"technology": "Apache Spark (applyInPandas) / pandas reference engine", "engines_used": [eng1, eng2],
+            "rpc_calls": n_rows, "semantics_evaluations": n_rows * len(params) * 3, "dsm_operations": n_rows * 3,
+            "dsm_evaluations": n_rows * 3 * 3, "live_parameters_used": {"remote_read_ms": c_miss, "cache_hit_ms": c_hit, "write_ms": c_write},
+            "call_semantics": sem.to_dict(orient="records"),
+            "dsm_protocols": agg.sort_values(["read_ratio", "protocol"]).to_dict(orient="records")}
+
+
+DUR_SCHEMA = ("nodes long, replication long, policy string, scenario string, failed_nodes long, blocks long, "
+              "loss_fraction double, analytic_loss_fraction double")
+TIER_SHARE = [("edge", 0.4), ("ran", 0.1), ("core", 0.2), ("cloud", 0.3)]
+
+
+def _place(n, r, policy, u):
+    """Vectorised placement of every block on r DISTINCT nodes. u: (blocks, 3) uniforms."""
+    b = len(u)
+    if policy == "random":
+        a = (u[:, 0] * n).astype(int) % n
+        cols = [a]
+        for k in range(1, r):
+            c = (a + 1 + (u[:, k] * (n - 1)).astype(int)) % n
+            for _ in range(3):                                 # resolve any clash with an earlier replica
+                for prev in cols:
+                    c = np.where(c == prev, (c + 1) % n, c)
+            cols.append(c)
+        return np.stack(cols, axis=1), None
+    bounds, start = {}, 0
+    for t, s in TIER_SHARE:                                    # tier-aware: edge, then ran/core, then cloud
+        cnt = max(1, int(round(s * n)))
+        bounds[t] = (start, min(n, start + cnt))
+        start += cnt
+    bounds["cloud"] = (bounds["cloud"][0], n)
+
+    def pick(tier, x):
+        lo, hi = bounds[tier]
+        return lo + (x * (hi - lo)).astype(int) % (hi - lo)
+    cols = [pick("edge", u[:, 0])]
+    if r >= 2:
+        far = np.where(u[:, 1] < 0.5, 0, 1)
+        cols.append(np.where(far == 0, pick("core", u[:, 1] * 2 % 1.0), pick("ran", u[:, 1] * 2 % 1.0)))
+    if r >= 3:
+        cols.append(pick("cloud", u[:, 2]))
+    return np.stack(cols, axis=1), bounds
+
+
+def _durability_group(g):
+    n, r, policy = int(g["nodes"].iloc[0]), int(g["replication"].iloc[0]), g["policy"].iloc[0]
+    u = g[["u0", "u1", "u2"]].to_numpy()
+    placement, bounds = _place(n, r, policy, u)
+    rng = np.random.default_rng(n * 100 + r * 10 + (1 if policy == "random" else 2))
+    rows = []
+    from math import comb
+    for k in sorted({1, 2, 3, max(1, n // 20)}):
+        if k >= n:
+            continue
+        losses = []
+        for _ in range(40):
+            dead = np.zeros(n, dtype=bool)
+            dead[rng.choice(n, k, replace=False)] = True
+            losses.append(dead[placement].all(axis=1).mean())
+        analytic = (comb(k, r) / comb(n, r)) if (policy == "random" and k >= r) else (0.0 if policy == "random" else float("nan"))
+        rows.append({"nodes": n, "replication": r, "policy": policy, "scenario": f"{k} random nodes fail", "failed_nodes": k,
+                     "blocks": len(g), "loss_fraction": float(np.mean(losses)), "analytic_loss_fraction": float(analytic)})
+    tiers = bounds if bounds is not None else {t: (int(s0), int(e0)) for (t, _), (s0, e0) in zip(
+        TIER_SHARE, [(0, round(.4 * n)), (round(.4 * n), round(.5 * n)), (round(.5 * n), round(.7 * n)), (round(.7 * n), n)])}
+    for t, (lo, hi) in tiers.items():
+        dead = np.zeros(n, dtype=bool)
+        dead[lo:hi] = True
+        rows.append({"nodes": n, "replication": r, "policy": policy, "scenario": f"whole {t} tier fails", "failed_nodes": int(hi - lo),
+                     "blocks": len(g), "loss_fraction": float(dead[placement].all(axis=1).mean()), "analytic_loss_fraction": float("nan")})
+    return pd.DataFrame(rows)
+
+
+CACHE_SCHEMA = ("zipf_s double, edge_cache_objects long, meta_ttl_s double, requests long, block_hit_rate double, "
+                "meta_hit_rate double, mean_latency_ms double, namenode_lookups_per_1000 double")
+
+
+def _cache_group(g):
+    """One popularity skew: replay the request trace through per-edge LRU block caches and TTL metadata caches."""
+    from collections import OrderedDict
+    live = {"nn_lookup_ms": 25.7, "edge_hit_ms": 0.9, "block_miss_ms": 3.6}
+    live.update(CACHE_LIVE)
+    g = g.sort_values("ts")
+    edges, files, ts = g["edge"].to_numpy(), g["file"].to_numpy(), g["ts"].to_numpy()
+    rows = []
+    for cap in (10, 100, 1000, 5000):
+        for ttl in (0.0, 1.0, 5.0, 30.0):
+            lru = {e: OrderedDict() for e in range(4)}
+            meta = {}
+            bh = mh = lookups = 0
+            lat = 0.0
+            for e, f, t in zip(edges, files, ts):
+                e, f = int(e), int(f)
+                c = lru[e]
+                cost = live["edge_hit_ms"]
+                if f in c:
+                    c.move_to_end(f)
+                    bh += 1
+                else:
+                    cost += live["block_miss_ms"]
+                    c[f] = 1
+                    if len(c) > cap:
+                        c.popitem(last=False)
+                key = (e, f)
+                if ttl > 0 and key in meta and t - meta[key] < ttl:
+                    mh += 1                                        # metadata answered from the edge's own cache
+                else:
+                    lookups += 1                                   # ask the NameNode (and pay the distance to it)
+                    cost += live["nn_lookup_ms"]
+                    meta[key] = t
+                lat += cost
+            n = len(g)
+            rows.append({"zipf_s": float(g["zipf_s"].iloc[0]), "edge_cache_objects": cap, "meta_ttl_s": ttl, "requests": n,
+                         "block_hit_rate": bh / n, "meta_hit_rate": mh / n, "mean_latency_ms": lat / n,
+                         "namenode_lookups_per_1000": 1000.0 * lookups / n})
+    return pd.DataFrame(rows)
+
+
+CACHE_LIVE = {}
+
+
+def run_storage_batch_layer(n_rows: int = 100_000, seed: int = 12012, live: dict = None, engine: str = "auto") -> dict:
+    """
+    [BATCH LAYER - Milestone 12]
+
+    JOB 3 - durability at scale. 100,000 blocks on 5 / 50 / 500 nodes, replication 1-3, random vs tier-aware placement.
+            Random node failures (1, 2, 3 and 5% of nodes, 40 draws each) and whole-tier outages: what fraction of blocks
+            lose EVERY copy? Random placement is checked against the closed form C(k,r)/C(n,r).
+
+    JOB 4 - cache sizing at scale. 100,000 reads per popularity skew (Zipf 0.8 / 1.1 / 1.4) over 10,000 files, from 4 edges,
+            through per-edge LRU block caches (10 - 5,000 objects) and TTL metadata caches (0 - 30 s). Costs come from the
+            LIVE ablation: NameNode lookup, edge hit, edge miss.
+    """
+    from common.spark_utils import run_grouped_pandas
+    global CACHE_LIVE
+    CACHE_LIVE = dict(live or {})
+    rng = np.random.default_rng(seed)
+    frames = []
+    for n in (5, 50, 500):
+        for r in (1, 2, 3):
+            for policy in ("random", "tier_aware"):
+                frames.append(pd.DataFrame({"nodes": n, "replication": r, "policy": policy,
+                                            "u0": rng.random(n_rows), "u1": rng.random(n_rows), "u2": rng.random(n_rows)}))
+    blocks = pd.concat(frames, ignore_index=True)
+    dur, eng3 = run_grouped_pandas(blocks, ["nodes", "replication", "policy"], _durability_group, DUR_SCHEMA, engine=engine,
+                                   app_name="5g6g-platform-m12-durability-batch")
+    frames = []
+    for s in (0.8, 1.1, 1.4):
+        p = 1.0 / np.arange(1, 10_001) ** s
+        p /= p.sum()
+        frames.append(pd.DataFrame({"zipf_s": s, "ts": rng.uniform(0, 600, n_rows), "edge": rng.integers(0, 4, n_rows),
+                                    "file": rng.choice(10_000, n_rows, p=p)}))
+    trace = pd.concat(frames, ignore_index=True)
+    cache, eng4 = run_grouped_pandas(trace, ["zipf_s"], _cache_group, CACHE_SCHEMA, engine=engine,
+                                     app_name="5g6g-platform-m12-cache-batch")
+    return {"technology": "Apache Spark (applyInPandas) / pandas reference engine", "engines_used": [eng3, eng4],
+            "blocks_per_config": n_rows, "durability_evaluations": int(len(blocks)), "cache_requests": int(len(trace)),
+            "cache_evaluations": int(len(trace)) * 16, "live_parameters_used": CACHE_LIVE,
+            "durability": dur.sort_values(["nodes", "replication", "policy", "scenario"]).to_dict(orient="records"),
+            "cache_model": cache.sort_values(["zipf_s", "edge_cache_objects", "meta_ttl_s"]).to_dict(orient="records")}

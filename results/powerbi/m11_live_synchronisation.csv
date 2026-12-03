@@ -1,0 +1,4 @@
+method,expected_final,final_value,lost_updates,wall_s,ms_per_increment,internode_messages,internode_messages_per_increment
+no synchronisation (read then write),160,80,80,1.334,33.35,360,2.25
+"distributed lock (acquire, read, write, release)",160,160,0,4.843,121.07,600,3.75
+atomic fetch_add at the home (1 RPC),160,160,0,0.435,10.89,120,0.75

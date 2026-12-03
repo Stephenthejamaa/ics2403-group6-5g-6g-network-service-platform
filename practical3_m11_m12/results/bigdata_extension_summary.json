@@ -1,0 +1,2435 @@
+{
+  "n_rows": 100000,
+  "m11_batch": {
+    "technology": "Apache Spark (applyInPandas) / pandas reference engine",
+    "engines_used": [
+      "pandas",
+      "pandas"
+    ],
+    "rpc_calls": 100000,
+    "semantics_evaluations": 4200000,
+    "dsm_operations": 300000,
+    "dsm_evaluations": 900000,
+    "live_parameters_used": {
+      "remote_read_ms": 11.584,
+      "cache_hit_ms": 0.1,
+      "write_ms": {
+        "none": 12.59,
+        "invalidate": 27.937,
+        "update": 12.766
+      }
+    },
+    "call_semantics": [
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.0,
+        "semantics": "at_least_once",
+        "calls": 100000,
+        "success_rate": 1.0,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.0
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.01,
+        "semantics": "at_least_once",
+        "calls": 100000,
+        "success_rate": 1.0,
+        "applied_per_call": 1.01023,
+        "overcount_rate": 0.01008,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.01023
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.05,
+        "semantics": "at_least_once",
+        "calls": 100000,
+        "success_rate": 1.0,
+        "applied_per_call": 1.0522,
+        "overcount_rate": 0.04955,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.0522
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.1,
+        "semantics": "at_least_once",
+        "calls": 100000,
+        "success_rate": 0.99998,
+        "applied_per_call": 1.1121,
+        "overcount_rate": 0.10058,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.1121
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.2,
+        "semantics": "at_least_once",
+        "calls": 100000,
+        "success_rate": 0.99969,
+        "applied_per_call": 1.25194,
+        "overcount_rate": 0.20117,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.25194
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.3,
+        "semantics": "at_least_once",
+        "calls": 100000,
+        "success_rate": 0.99771,
+        "applied_per_call": 1.42654,
+        "overcount_rate": 0.30072,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.42654
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.5,
+        "semantics": "at_least_once",
+        "calls": 100000,
+        "success_rate": 0.96878,
+        "applied_per_call": 1.94104,
+        "overcount_rate": 0.50077,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.94104
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.0,
+        "semantics": "at_most_once",
+        "calls": 100000,
+        "success_rate": 1.0,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.0
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.01,
+        "semantics": "at_most_once",
+        "calls": 100000,
+        "success_rate": 1.0,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.01023
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.05,
+        "semantics": "at_most_once",
+        "calls": 100000,
+        "success_rate": 1.0,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.0522
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.1,
+        "semantics": "at_most_once",
+        "calls": 100000,
+        "success_rate": 0.99998,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.1121
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.2,
+        "semantics": "at_most_once",
+        "calls": 100000,
+        "success_rate": 0.99969,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.25194
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.3,
+        "semantics": "at_most_once",
+        "calls": 100000,
+        "success_rate": 0.99771,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.42654
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.5,
+        "semantics": "at_most_once",
+        "calls": 100000,
+        "success_rate": 0.96878,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.94104
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.0,
+        "semantics": "maybe",
+        "calls": 100000,
+        "success_rate": 1.0,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.0
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.01,
+        "semantics": "maybe",
+        "calls": 100000,
+        "success_rate": 0.98992,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.0
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.05,
+        "semantics": "maybe",
+        "calls": 100000,
+        "success_rate": 0.95045,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.0
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.1,
+        "semantics": "maybe",
+        "calls": 100000,
+        "success_rate": 0.89942,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.0
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.2,
+        "semantics": "maybe",
+        "calls": 100000,
+        "success_rate": 0.79883,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.0
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.3,
+        "semantics": "maybe",
+        "calls": 100000,
+        "success_rate": 0.69928,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.0
+      },
+      {
+        "fault": "reply_lost",
+        "loss_rate": 0.5,
+        "semantics": "maybe",
+        "calls": 100000,
+        "success_rate": 0.49923,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.0
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.0,
+        "semantics": "at_least_once",
+        "calls": 100000,
+        "success_rate": 1.0,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.0
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.01,
+        "semantics": "at_least_once",
+        "calls": 100000,
+        "success_rate": 1.0,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.01028
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.05,
+        "semantics": "at_least_once",
+        "calls": 100000,
+        "success_rate": 1.0,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.05203
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.1,
+        "semantics": "at_least_once",
+        "calls": 100000,
+        "success_rate": 0.99997,
+        "applied_per_call": 0.99997,
+        "overcount_rate": 0.0,
+        "lost_rate": 3e-05,
+        "mean_attempts": 1.11102
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.2,
+        "semantics": "at_least_once",
+        "calls": 100000,
+        "success_rate": 0.99965,
+        "applied_per_call": 0.99965,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.00035,
+        "mean_attempts": 1.24672
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.3,
+        "semantics": "at_least_once",
+        "calls": 100000,
+        "success_rate": 0.99738,
+        "applied_per_call": 0.99738,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.00262,
+        "mean_attempts": 1.42259
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.5,
+        "semantics": "at_least_once",
+        "calls": 100000,
+        "success_rate": 0.96821,
+        "applied_per_call": 0.96821,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.03179,
+        "mean_attempts": 1.93759
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.0,
+        "semantics": "at_most_once",
+        "calls": 100000,
+        "success_rate": 1.0,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.0
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.01,
+        "semantics": "at_most_once",
+        "calls": 100000,
+        "success_rate": 1.0,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.01028
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.05,
+        "semantics": "at_most_once",
+        "calls": 100000,
+        "success_rate": 1.0,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.05203
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.1,
+        "semantics": "at_most_once",
+        "calls": 100000,
+        "success_rate": 0.99997,
+        "applied_per_call": 0.99997,
+        "overcount_rate": 0.0,
+        "lost_rate": 3e-05,
+        "mean_attempts": 1.11102
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.2,
+        "semantics": "at_most_once",
+        "calls": 100000,
+        "success_rate": 0.99965,
+        "applied_per_call": 0.99965,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.00035,
+        "mean_attempts": 1.24672
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.3,
+        "semantics": "at_most_once",
+        "calls": 100000,
+        "success_rate": 0.99738,
+        "applied_per_call": 0.99738,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.00262,
+        "mean_attempts": 1.42259
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.5,
+        "semantics": "at_most_once",
+        "calls": 100000,
+        "success_rate": 0.96821,
+        "applied_per_call": 0.96821,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.03179,
+        "mean_attempts": 1.93759
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.0,
+        "semantics": "maybe",
+        "calls": 100000,
+        "success_rate": 1.0,
+        "applied_per_call": 1.0,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0,
+        "mean_attempts": 1.0
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.01,
+        "semantics": "maybe",
+        "calls": 100000,
+        "success_rate": 0.98983,
+        "applied_per_call": 0.98983,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.01017,
+        "mean_attempts": 1.0
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.05,
+        "semantics": "maybe",
+        "calls": 100000,
+        "success_rate": 0.9504,
+        "applied_per_call": 0.9504,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.0496,
+        "mean_attempts": 1.0
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.1,
+        "semantics": "maybe",
+        "calls": 100000,
+        "success_rate": 0.89997,
+        "applied_per_call": 0.89997,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.10003,
+        "mean_attempts": 1.0
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.2,
+        "semantics": "maybe",
+        "calls": 100000,
+        "success_rate": 0.80204,
+        "applied_per_call": 0.80204,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.19796,
+        "mean_attempts": 1.0
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.3,
+        "semantics": "maybe",
+        "calls": 100000,
+        "success_rate": 0.70088,
+        "applied_per_call": 0.70088,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.29912,
+        "mean_attempts": 1.0
+      },
+      {
+        "fault": "request_lost",
+        "loss_rate": 0.5,
+        "semantics": "maybe",
+        "calls": 100000,
+        "success_rate": 0.50086,
+        "applied_per_call": 0.50086,
+        "overcount_rate": 0.0,
+        "lost_rate": 0.49914,
+        "mean_attempts": 1.0
+      }
+    ],
+    "dsm_protocols": [
+      {
+        "read_ratio": 0.5,
+        "protocol": "invalidate",
+        "reads": 49844,
+        "hits": 5399,
+        "writes": 50156,
+        "invalidations": 43977,
+        "updates": 0,
+        "ops": 100000,
+        "hit_rate": 0.1083,
+        "remote_messages_per_op": 1.3858,
+        "mean_latency_ms": 19.166,
+        "invalidations_per_write": 0.877
+      },
+      {
+        "read_ratio": 0.5,
+        "protocol": "none",
+        "reads": 49844,
+        "hits": 0,
+        "writes": 50156,
+        "invalidations": 0,
+        "updates": 0,
+        "ops": 100000,
+        "hit_rate": 0.0,
+        "remote_messages_per_op": 1.0,
+        "mean_latency_ms": 12.089,
+        "invalidations_per_write": 0.0
+      },
+      {
+        "read_ratio": 0.5,
+        "protocol": "update",
+        "reads": 49844,
+        "hits": 46220,
+        "writes": 50156,
+        "invalidations": 0,
+        "updates": 324876,
+        "ops": 100000,
+        "hit_rate": 0.9273,
+        "remote_messages_per_op": 3.7866,
+        "mean_latency_ms": 6.869,
+        "invalidations_per_write": 0.0
+      },
+      {
+        "read_ratio": 0.9,
+        "protocol": "invalidate",
+        "reads": 90174,
+        "hits": 47127,
+        "writes": 9826,
+        "invalidations": 41021,
+        "updates": 0,
+        "ops": 100000,
+        "hit_rate": 0.5226,
+        "remote_messages_per_op": 0.9389,
+        "mean_latency_ms": 7.779,
+        "invalidations_per_write": 4.175
+      },
+      {
+        "read_ratio": 0.9,
+        "protocol": "none",
+        "reads": 90174,
+        "hits": 0,
+        "writes": 9826,
+        "invalidations": 0,
+        "updates": 0,
+        "ops": 100000,
+        "hit_rate": 0.0,
+        "remote_messages_per_op": 1.0,
+        "mean_latency_ms": 11.683,
+        "invalidations_per_write": 0.0
+      },
+      {
+        "read_ratio": 0.9,
+        "protocol": "update",
+        "reads": 90174,
+        "hits": 86273,
+        "writes": 9826,
+        "invalidations": 0,
+        "updates": 65707,
+        "ops": 100000,
+        "hit_rate": 0.9567,
+        "remote_messages_per_op": 0.7943,
+        "mean_latency_ms": 1.793,
+        "invalidations_per_write": 0.0
+      },
+      {
+        "read_ratio": 0.99,
+        "protocol": "invalidate",
+        "reads": 98979,
+        "hits": 88116,
+        "writes": 1021,
+        "invalidations": 7321,
+        "updates": 0,
+        "ops": 100000,
+        "hit_rate": 0.8902,
+        "remote_messages_per_op": 0.192,
+        "mean_latency_ms": 1.632,
+        "invalidations_per_write": 7.17
+      },
+      {
+        "read_ratio": 0.99,
+        "protocol": "none",
+        "reads": 98979,
+        "hits": 0,
+        "writes": 1021,
+        "invalidations": 0,
+        "updates": 0,
+        "ops": 100000,
+        "hit_rate": 0.0,
+        "remote_messages_per_op": 1.0,
+        "mean_latency_ms": 11.594,
+        "invalidations_per_write": 0.0
+      },
+      {
+        "read_ratio": 0.99,
+        "protocol": "update",
+        "reads": 98979,
+        "hits": 95046,
+        "writes": 1021,
+        "invalidations": 0,
+        "updates": 6841,
+        "ops": 100000,
+        "hit_rate": 0.9603,
+        "remote_messages_per_op": 0.118,
+        "mean_latency_ms": 0.681,
+        "invalidations_per_write": 0.0
+      }
+    ]
+  },
+  "m12_batch": {
+    "technology": "Apache Spark (applyInPandas) / pandas reference engine",
+    "engines_used": [
+      "pandas",
+      "pandas"
+    ],
+    "blocks_per_config": 100000,
+    "durability_evaluations": 1800000,
+    "cache_requests": 300000,
+    "cache_evaluations": 4800000,
+    "live_parameters_used": {
+      "nn_lookup_ms": 25.78,
+      "edge_hit_ms": 0.89,
+      "block_miss_ms": 2.65
+    },
+    "durability": [
+      {
+        "nodes": 5,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.20000825,
+        "analytic_loss_fraction": 0.2
+      },
+      {
+        "nodes": 5,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.39985024999999996,
+        "analytic_loss_fraction": 0.4
+      },
+      {
+        "nodes": 5,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 0.6002765,
+        "analytic_loss_fraction": 0.6
+      },
+      {
+        "nodes": 5,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.19929,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.39966,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.40105,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 0,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.21255425,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.324566,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 0.53722875,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 1.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": 0.0
+      },
+      {
+        "nodes": 5,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.100095,
+        "analytic_loss_fraction": 0.1
+      },
+      {
+        "nodes": 5,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 0.299962,
+        "analytic_loss_fraction": 0.3
+      },
+      {
+        "nodes": 5,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.09973,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.09981,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 0,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.137453,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 0.29341275,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": 0.0
+      },
+      {
+        "nodes": 5,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": 0.0
+      },
+      {
+        "nodes": 5,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 0.1019215,
+        "analytic_loss_fraction": 0.1
+      },
+      {
+        "nodes": 5,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 0,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 0.1000615,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 5,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.02008075,
+        "analytic_loss_fraction": 0.02
+      },
+      {
+        "nodes": 50,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.0399675,
+        "analytic_loss_fraction": 0.04
+      },
+      {
+        "nodes": 50,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 0.06012074999999999,
+        "analytic_loss_fraction": 0.06
+      },
+      {
+        "nodes": 50,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 15,
+        "blocks": 100000,
+        "loss_fraction": 0.30339,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 10,
+        "blocks": 100000,
+        "loss_fraction": 0.20102,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 20,
+        "blocks": 100000,
+        "loss_fraction": 0.39589,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 5,
+        "blocks": 100000,
+        "loss_fraction": 0.0997,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0224395,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.04242075,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 0.051465000000000004,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 15,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 10,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 20,
+        "blocks": 100000,
+        "loss_fraction": 1.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 5,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": 0.0
+      },
+      {
+        "nodes": 50,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.0008112500000000001,
+        "analytic_loss_fraction": 0.0008163265306122449
+      },
+      {
+        "nodes": 50,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 0.0024395,
+        "analytic_loss_fraction": 0.0024489795918367346
+      },
+      {
+        "nodes": 50,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 15,
+        "blocks": 100000,
+        "loss_fraction": 0.08739,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 10,
+        "blocks": 100000,
+        "loss_fraction": 0.03712,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 20,
+        "blocks": 100000,
+        "loss_fraction": 0.15477,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 5,
+        "blocks": 100000,
+        "loss_fraction": 0.00827,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.0006925,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 0.0022985,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 15,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 10,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 20,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 5,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": 0.0
+      },
+      {
+        "nodes": 50,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": 0.0
+      },
+      {
+        "nodes": 50,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 5.4e-05,
+        "analytic_loss_fraction": 5.102040816326531e-05
+      },
+      {
+        "nodes": 50,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 15,
+        "blocks": 100000,
+        "loss_fraction": 0.02463,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 10,
+        "blocks": 100000,
+        "loss_fraction": 0.00683,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 20,
+        "blocks": 100000,
+        "loss_fraction": 0.05929,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 5,
+        "blocks": 100000,
+        "loss_fraction": 0.0007,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 6.775000000000001e-05,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 15,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 10,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 20,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 50,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 5,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0019995000000000004,
+        "analytic_loss_fraction": 0.002
+      },
+      {
+        "nodes": 500,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.00405725,
+        "analytic_loss_fraction": 0.004
+      },
+      {
+        "nodes": 500,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "25 random nodes fail",
+        "failed_nodes": 25,
+        "blocks": 100000,
+        "loss_fraction": 0.04990825,
+        "analytic_loss_fraction": 0.05
+      },
+      {
+        "nodes": 500,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 0.00599125,
+        "analytic_loss_fraction": 0.006
+      },
+      {
+        "nodes": 500,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 150,
+        "blocks": 100000,
+        "loss_fraction": 0.30094,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 100,
+        "blocks": 100000,
+        "loss_fraction": 0.20141,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 200,
+        "blocks": 100000,
+        "loss_fraction": 0.39733,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 1,
+        "policy": "random",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 50,
+        "blocks": 100000,
+        "loss_fraction": 0.10032,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.00216475,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.00414775,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "25 random nodes fail",
+        "failed_nodes": 25,
+        "blocks": 100000,
+        "loss_fraction": 0.046119,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 0.006889000000000001,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 150,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 100,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 200,
+        "blocks": 100000,
+        "loss_fraction": 1.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 1,
+        "policy": "tier_aware",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 50,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": 0.0
+      },
+      {
+        "nodes": 500,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 8.5e-06,
+        "analytic_loss_fraction": 8.016032064128256e-06
+      },
+      {
+        "nodes": 500,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "25 random nodes fail",
+        "failed_nodes": 25,
+        "blocks": 100000,
+        "loss_fraction": 0.0024149999999999996,
+        "analytic_loss_fraction": 0.002404809619238477
+      },
+      {
+        "nodes": 500,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 2.275e-05,
+        "analytic_loss_fraction": 2.404809619238477e-05
+      },
+      {
+        "nodes": 500,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 150,
+        "blocks": 100000,
+        "loss_fraction": 0.09044,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 100,
+        "blocks": 100000,
+        "loss_fraction": 0.03976,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 200,
+        "blocks": 100000,
+        "loss_fraction": 0.15938,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 2,
+        "policy": "random",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 50,
+        "blocks": 100000,
+        "loss_fraction": 0.00974,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 7.000000000000001e-06,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "25 random nodes fail",
+        "failed_nodes": 25,
+        "blocks": 100000,
+        "loss_fraction": 0.00241925,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 1.8e-05,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 150,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 100,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 200,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 2,
+        "policy": "tier_aware",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 50,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": 0.0
+      },
+      {
+        "nodes": 500,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": 0.0
+      },
+      {
+        "nodes": 500,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "25 random nodes fail",
+        "failed_nodes": 25,
+        "blocks": 100000,
+        "loss_fraction": 0.00011275,
+        "analytic_loss_fraction": 0.00011106550450298187
+      },
+      {
+        "nodes": 500,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": 4.828934978390516e-08
+      },
+      {
+        "nodes": 500,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 150,
+        "blocks": 100000,
+        "loss_fraction": 0.02704,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 100,
+        "blocks": 100000,
+        "loss_fraction": 0.00772,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 200,
+        "blocks": 100000,
+        "loss_fraction": 0.06308,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 3,
+        "policy": "random",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 50,
+        "blocks": 100000,
+        "loss_fraction": 0.00111,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "1 random nodes fail",
+        "failed_nodes": 1,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "2 random nodes fail",
+        "failed_nodes": 2,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "25 random nodes fail",
+        "failed_nodes": 25,
+        "blocks": 100000,
+        "loss_fraction": 0.00011275,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "3 random nodes fail",
+        "failed_nodes": 3,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "whole cloud tier fails",
+        "failed_nodes": 150,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "whole core tier fails",
+        "failed_nodes": 100,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "whole edge tier fails",
+        "failed_nodes": 200,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      },
+      {
+        "nodes": 500,
+        "replication": 3,
+        "policy": "tier_aware",
+        "scenario": "whole ran tier fails",
+        "failed_nodes": 50,
+        "blocks": 100000,
+        "loss_fraction": 0.0,
+        "analytic_loss_fraction": NaN
+      }
+    ],
+    "cache_model": [
+      {
+        "zipf_s": 0.8,
+        "edge_cache_objects": 10,
+        "meta_ttl_s": 0.0,
+        "requests": 100000,
+        "block_hit_rate": 0.02833,
+        "meta_hit_rate": 0.0,
+        "mean_latency_ms": 29.244925499967582,
+        "namenode_lookups_per_1000": 1000.0
+      },
+      {
+        "zipf_s": 0.8,
+        "edge_cache_objects": 10,
+        "meta_ttl_s": 1.0,
+        "requests": 100000,
+        "block_hit_rate": 0.02833,
+        "meta_hit_rate": 0.07508,
+        "mean_latency_ms": 27.309363099980423,
+        "namenode_lookups_per_1000": 924.92
+      },
+      {
+        "zipf_s": 0.8,
+        "edge_cache_objects": 10,
+        "meta_ttl_s": 5.0,
+        "requests": 100000,
+        "block_hit_rate": 0.02833,
+        "meta_hit_rate": 0.17797,
+        "mean_latency_ms": 24.65685889999796,
+        "namenode_lookups_per_1000": 822.03
+      },
+      {
+        "zipf_s": 0.8,
+        "edge_cache_objects": 10,
+        "meta_ttl_s": 30.0,
+        "requests": 100000,
+        "block_hit_rate": 0.02833,
+        "meta_hit_rate": 0.35658,
+        "mean_latency_ms": 20.05229310001961,
+        "namenode_lookups_per_1000": 643.42
+      },
+      {
+        "zipf_s": 0.8,
+        "edge_cache_objects": 100,
+        "meta_ttl_s": 0.0,
+        "requests": 100000,
+        "block_hit_rate": 0.15716,
+        "meta_hit_rate": 0.0,
+        "mean_latency_ms": 28.903525999967897,
+        "namenode_lookups_per_1000": 1000.0
+      },
+      {
+        "zipf_s": 0.8,
+        "edge_cache_objects": 100,
+        "meta_ttl_s": 1.0,
+        "requests": 100000,
+        "block_hit_rate": 0.15716,
+        "meta_hit_rate": 0.07508,
+        "mean_latency_ms": 26.96796359997917,
+        "namenode_lookups_per_1000": 924.92
+      },
+      {
+        "zipf_s": 0.8,
+        "edge_cache_objects": 100,
+        "meta_ttl_s": 5.0,
+        "requests": 100000,
+        "block_hit_rate": 0.15716,
+        "meta_hit_rate": 0.17797,
+        "mean_latency_ms": 24.315459399993927,
+        "namenode_lookups_per_1000": 822.03
+      },
+      {
+        "zipf_s": 0.8,
+        "edge_cache_objects": 100,
+        "meta_ttl_s": 30.0,
+        "requests": 100000,
+        "block_hit_rate": 0.15716,
+        "meta_hit_rate": 0.35658,
+        "mean_latency_ms": 19.710893600010568,
+        "namenode_lookups_per_1000": 643.42
+      },
+      {
+        "zipf_s": 0.8,
+        "edge_cache_objects": 1000,
+        "meta_ttl_s": 0.0,
+        "requests": 100000,
+        "block_hit_rate": 0.4311,
+        "meta_hit_rate": 0.0,
+        "mean_latency_ms": 28.177584999967287,
+        "namenode_lookups_per_1000": 1000.0
+      },
+      {
+        "zipf_s": 0.8,
+        "edge_cache_objects": 1000,
+        "meta_ttl_s": 1.0,
+        "requests": 100000,
+        "block_hit_rate": 0.4311,
+        "meta_hit_rate": 0.07508,
+        "mean_latency_ms": 26.242022599976362,
+        "namenode_lookups_per_1000": 924.92
+      },
+      {
+        "zipf_s": 0.8,
+        "edge_cache_objects": 1000,
+        "meta_ttl_s": 5.0,
+        "requests": 100000,
+        "block_hit_rate": 0.4311,
+        "meta_hit_rate": 0.17797,
+        "mean_latency_ms": 23.589518399987025,
+        "namenode_lookups_per_1000": 822.03
+      },
+      {
+        "zipf_s": 0.8,
+        "edge_cache_objects": 1000,
+        "meta_ttl_s": 30.0,
+        "requests": 100000,
+        "block_hit_rate": 0.4311,
+        "meta_hit_rate": 0.35658,
+        "mean_latency_ms": 18.984952599993512,
+        "namenode_lookups_per_1000": 643.42
+      },
+      {
+        "zipf_s": 0.8,
+        "edge_cache_objects": 5000,
+        "meta_ttl_s": 0.0,
+        "requests": 100000,
+        "block_hit_rate": 0.70401,
+        "meta_hit_rate": 0.0,
+        "mean_latency_ms": 27.4543734999632,
+        "namenode_lookups_per_1000": 1000.0
+      },
+      {
+        "zipf_s": 0.8,
+        "edge_cache_objects": 5000,
+        "meta_ttl_s": 1.0,
+        "requests": 100000,
+        "block_hit_rate": 0.70401,
+        "meta_hit_rate": 0.07508,
+        "mean_latency_ms": 25.51881109996922,
+        "namenode_lookups_per_1000": 924.92
+      },
+      {
+        "zipf_s": 0.8,
+        "edge_cache_objects": 5000,
+        "meta_ttl_s": 5.0,
+        "requests": 100000,
+        "block_hit_rate": 0.70401,
+        "meta_hit_rate": 0.17797,
+        "mean_latency_ms": 22.866306899974994,
+        "namenode_lookups_per_1000": 822.03
+      },
+      {
+        "zipf_s": 0.8,
+        "edge_cache_objects": 5000,
+        "meta_ttl_s": 30.0,
+        "requests": 100000,
+        "block_hit_rate": 0.70401,
+        "meta_hit_rate": 0.35658,
+        "mean_latency_ms": 18.26174109997988,
+        "namenode_lookups_per_1000": 643.42
+      },
+      {
+        "zipf_s": 1.1,
+        "edge_cache_objects": 10,
+        "meta_ttl_s": 0.0,
+        "requests": 100000,
+        "block_hit_rate": 0.22528,
+        "meta_hit_rate": 0.0,
+        "mean_latency_ms": 28.723007999967724,
+        "namenode_lookups_per_1000": 1000.0
+      },
+      {
+        "zipf_s": 1.1,
+        "edge_cache_objects": 10,
+        "meta_ttl_s": 1.0,
+        "requests": 100000,
+        "block_hit_rate": 0.22528,
+        "meta_hit_rate": 0.31539,
+        "mean_latency_ms": 20.5922538000068,
+        "namenode_lookups_per_1000": 684.61
+      },
+      {
+        "zipf_s": 1.1,
+        "edge_cache_objects": 10,
+        "meta_ttl_s": 5.0,
+        "requests": 100000,
+        "block_hit_rate": 0.22528,
+        "meta_hit_rate": 0.48229,
+        "mean_latency_ms": 16.28957180000404,
+        "namenode_lookups_per_1000": 517.71
+      },
+      {
+        "zipf_s": 1.1,
+        "edge_cache_objects": 10,
+        "meta_ttl_s": 30.0,
+        "requests": 100000,
+        "block_hit_rate": 0.22528,
+        "meta_hit_rate": 0.64645,
+        "mean_latency_ms": 12.057527000002725,
+        "namenode_lookups_per_1000": 353.55
+      },
+      {
+        "zipf_s": 1.1,
+        "edge_cache_objects": 100,
+        "meta_ttl_s": 0.0,
+        "requests": 100000,
+        "block_hit_rate": 0.52648,
+        "meta_hit_rate": 0.0,
+        "mean_latency_ms": 27.924827999966805,
+        "namenode_lookups_per_1000": 1000.0
+      },
+      {
+        "zipf_s": 1.1,
+        "edge_cache_objects": 100,
+        "meta_ttl_s": 1.0,
+        "requests": 100000,
+        "block_hit_rate": 0.52648,
+        "meta_hit_rate": 0.31539,
+        "mean_latency_ms": 19.794073799990542,
+        "namenode_lookups_per_1000": 684.61
+      },
+      {
+        "zipf_s": 1.1,
+        "edge_cache_objects": 100,
+        "meta_ttl_s": 5.0,
+        "requests": 100000,
+        "block_hit_rate": 0.52648,
+        "meta_hit_rate": 0.48229,
+        "mean_latency_ms": 15.491391799990714,
+        "namenode_lookups_per_1000": 517.71
+      },
+      {
+        "zipf_s": 1.1,
+        "edge_cache_objects": 100,
+        "meta_ttl_s": 30.0,
+        "requests": 100000,
+        "block_hit_rate": 0.52648,
+        "meta_hit_rate": 0.64645,
+        "mean_latency_ms": 11.259346999998877,
+        "namenode_lookups_per_1000": 353.55
+      },
+      {
+        "zipf_s": 1.1,
+        "edge_cache_objects": 1000,
+        "meta_ttl_s": 0.0,
+        "requests": 100000,
+        "block_hit_rate": 0.76875,
+        "meta_hit_rate": 0.0,
+        "mean_latency_ms": 27.282812499964837,
+        "namenode_lookups_per_1000": 1000.0
+      },
+      {
+        "zipf_s": 1.1,
+        "edge_cache_objects": 1000,
+        "meta_ttl_s": 1.0,
+        "requests": 100000,
+        "block_hit_rate": 0.76875,
+        "meta_hit_rate": 0.31539,
+        "mean_latency_ms": 19.152058299980318,
+        "namenode_lookups_per_1000": 684.61
+      },
+      {
+        "zipf_s": 1.1,
+        "edge_cache_objects": 1000,
+        "meta_ttl_s": 5.0,
+        "requests": 100000,
+        "block_hit_rate": 0.76875,
+        "meta_hit_rate": 0.48229,
+        "mean_latency_ms": 14.849376299987577,
+        "namenode_lookups_per_1000": 517.71
+      },
+      {
+        "zipf_s": 1.1,
+        "edge_cache_objects": 1000,
+        "meta_ttl_s": 30.0,
+        "requests": 100000,
+        "block_hit_rate": 0.76875,
+        "meta_hit_rate": 0.64645,
+        "mean_latency_ms": 10.617331500004559,
+        "namenode_lookups_per_1000": 353.55
+      },
+      {
+        "zipf_s": 1.1,
+        "edge_cache_objects": 5000,
+        "meta_ttl_s": 0.0,
+        "requests": 100000,
+        "block_hit_rate": 0.84732,
+        "meta_hit_rate": 0.0,
+        "mean_latency_ms": 27.074601999963242,
+        "namenode_lookups_per_1000": 1000.0
+      },
+      {
+        "zipf_s": 1.1,
+        "edge_cache_objects": 5000,
+        "meta_ttl_s": 1.0,
+        "requests": 100000,
+        "block_hit_rate": 0.84732,
+        "meta_hit_rate": 0.31539,
+        "mean_latency_ms": 18.943847799975032,
+        "namenode_lookups_per_1000": 684.61
+      },
+      {
+        "zipf_s": 1.1,
+        "edge_cache_objects": 5000,
+        "meta_ttl_s": 5.0,
+        "requests": 100000,
+        "block_hit_rate": 0.84732,
+        "meta_hit_rate": 0.48229,
+        "mean_latency_ms": 14.641165799986172,
+        "namenode_lookups_per_1000": 517.71
+      },
+      {
+        "zipf_s": 1.1,
+        "edge_cache_objects": 5000,
+        "meta_ttl_s": 30.0,
+        "requests": 100000,
+        "block_hit_rate": 0.84732,
+        "meta_hit_rate": 0.64645,
+        "mean_latency_ms": 10.409121000010437,
+        "namenode_lookups_per_1000": 353.55
+      },
+      {
+        "zipf_s": 1.4,
+        "edge_cache_objects": 10,
+        "meta_ttl_s": 0.0,
+        "requests": 100000,
+        "block_hit_rate": 0.56755,
+        "meta_hit_rate": 0.0,
+        "mean_latency_ms": 27.81599249996676,
+        "namenode_lookups_per_1000": 1000.0
+      },
+      {
+        "zipf_s": 1.4,
+        "edge_cache_objects": 10,
+        "meta_ttl_s": 1.0,
+        "requests": 100000,
+        "block_hit_rate": 0.56755,
+        "meta_hit_rate": 0.58445,
+        "mean_latency_ms": 12.748871499994502,
+        "namenode_lookups_per_1000": 415.55
+      },
+      {
+        "zipf_s": 1.4,
+        "edge_cache_objects": 10,
+        "meta_ttl_s": 5.0,
+        "requests": 100000,
+        "block_hit_rate": 0.56755,
+        "meta_hit_rate": 0.74059,
+        "mean_latency_ms": 8.723582300004296,
+        "namenode_lookups_per_1000": 259.41
+      },
+      {
+        "zipf_s": 1.4,
+        "edge_cache_objects": 10,
+        "meta_ttl_s": 30.0,
+        "requests": 100000,
+        "block_hit_rate": 0.56755,
+        "meta_hit_rate": 0.85084,
+        "mean_latency_ms": 5.881337300004864,
+        "namenode_lookups_per_1000": 149.16
+      },
+      {
+        "zipf_s": 1.4,
+        "edge_cache_objects": 100,
+        "meta_ttl_s": 0.0,
+        "requests": 100000,
+        "block_hit_rate": 0.84018,
+        "meta_hit_rate": 0.0,
+        "mean_latency_ms": 27.09352299996415,
+        "namenode_lookups_per_1000": 1000.0
+      },
+      {
+        "zipf_s": 1.4,
+        "edge_cache_objects": 100,
+        "meta_ttl_s": 1.0,
+        "requests": 100000,
+        "block_hit_rate": 0.84018,
+        "meta_hit_rate": 0.58445,
+        "mean_latency_ms": 12.026401999998551,
+        "namenode_lookups_per_1000": 415.55
+      },
+      {
+        "zipf_s": 1.4,
+        "edge_cache_objects": 100,
+        "meta_ttl_s": 5.0,
+        "requests": 100000,
+        "block_hit_rate": 0.84018,
+        "meta_hit_rate": 0.74059,
+        "mean_latency_ms": 8.001112800007549,
+        "namenode_lookups_per_1000": 259.41
+      },
+      {
+        "zipf_s": 1.4,
+        "edge_cache_objects": 100,
+        "meta_ttl_s": 30.0,
+        "requests": 100000,
+        "block_hit_rate": 0.84018,
+        "meta_hit_rate": 0.85084,
+        "mean_latency_ms": 5.158867800008872,
+        "namenode_lookups_per_1000": 149.16
+      },
+      {
+        "zipf_s": 1.4,
+        "edge_cache_objects": 1000,
+        "meta_ttl_s": 0.0,
+        "requests": 100000,
+        "block_hit_rate": 0.93886,
+        "meta_hit_rate": 0.0,
+        "mean_latency_ms": 26.832020999962474,
+        "namenode_lookups_per_1000": 1000.0
+      },
+      {
+        "zipf_s": 1.4,
+        "edge_cache_objects": 1000,
+        "meta_ttl_s": 1.0,
+        "requests": 100000,
+        "block_hit_rate": 0.93886,
+        "meta_hit_rate": 0.58445,
+        "mean_latency_ms": 11.764900000002331,
+        "namenode_lookups_per_1000": 415.55
+      },
+      {
+        "zipf_s": 1.4,
+        "edge_cache_objects": 1000,
+        "meta_ttl_s": 5.0,
+        "requests": 100000,
+        "block_hit_rate": 0.93886,
+        "meta_hit_rate": 0.74059,
+        "mean_latency_ms": 7.739610800010118,
+        "namenode_lookups_per_1000": 259.41
+      },
+      {
+        "zipf_s": 1.4,
+        "edge_cache_objects": 1000,
+        "meta_ttl_s": 30.0,
+        "requests": 100000,
+        "block_hit_rate": 0.93886,
+        "meta_hit_rate": 0.85084,
+        "mean_latency_ms": 4.897365800008521,
+        "namenode_lookups_per_1000": 149.16
+      },
+      {
+        "zipf_s": 1.4,
+        "edge_cache_objects": 5000,
+        "meta_ttl_s": 0.0,
+        "requests": 100000,
+        "block_hit_rate": 0.94155,
+        "meta_hit_rate": 0.0,
+        "mean_latency_ms": 26.824892499962516,
+        "namenode_lookups_per_1000": 1000.0
+      },
+      {
+        "zipf_s": 1.4,
+        "edge_cache_objects": 5000,
+        "meta_ttl_s": 1.0,
+        "requests": 100000,
+        "block_hit_rate": 0.94155,
+        "meta_hit_rate": 0.58445,
+        "mean_latency_ms": 11.757771500002379,
+        "namenode_lookups_per_1000": 415.55
+      },
+      {
+        "zipf_s": 1.4,
+        "edge_cache_objects": 5000,
+        "meta_ttl_s": 5.0,
+        "requests": 100000,
+        "block_hit_rate": 0.94155,
+        "meta_hit_rate": 0.74059,
+        "mean_latency_ms": 7.732482300010334,
+        "namenode_lookups_per_1000": 259.41
+      },
+      {
+        "zipf_s": 1.4,
+        "edge_cache_objects": 5000,
+        "meta_ttl_s": 30.0,
+        "requests": 100000,
+        "block_hit_rate": 0.94155,
+        "meta_hit_rate": 0.85084,
+        "mean_latency_ms": 4.890237300008459,
+        "namenode_lookups_per_1000": 149.16
+      }
+    ]
+  }
+}

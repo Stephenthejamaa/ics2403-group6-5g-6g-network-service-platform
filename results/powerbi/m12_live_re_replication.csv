@@ -1,0 +1,2 @@
+victim,files,blocks_under_replicated_after_crash,under_replicated_blocks,blocks_repaired,blocks_lost,bytes_copied,seconds,seconds_until_full_replication,under_replicated_after_repair,files_readable_afterwards,repair_throughput_mb_per_s
+edge-1,30,30,30,30,0,1966080,0.833,0.861,0,30,2.36

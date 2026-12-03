@@ -42,6 +42,8 @@ class NodeConfig:
     packet_loss_rate: float = 0.0
     election_id: int = 0       # [M4] rank used by the Bully leader-election algorithm
     services: tuple = ()        # [M3] microservices this node hosts (service decomposition)
+    peers: tuple = ()           # [M11] ((name, host, rpc_port, node_type), ...) every node's RPC address
+    store_dir: str = ""         # [M12] directory where this node keeps its disk blocks ("" = temp dir)
 
 
 # election_id: higher = more authoritative candidate for leader (mirrors capacity hierarchy:
@@ -73,4 +75,33 @@ def build_nodes(packet_loss_rate: float = 0.02):
         configs.append(NodeConfig(name, ntype, host, port, cpu, mem, bw,
                                    scheduling_policy=policy, packet_loss_rate=packet_loss_rate,
                                    election_id=election_id, services=SERVICES_BY_TYPE.get(ntype, ())))
+    return configs
+
+
+# ---------------------------------------------------------------------------
+# [M12] Scaled topologies for the Final Capstone Experiment ("vary the number of nodes").
+# 3 nodes = edge-1 + core-1 + cloud-1;  5 = the standard topology used since Milestone 1;
+# 7 / 9 = the standard topology plus extra EDGE nodes (edge-3, edge-4, ...) -- more cells.
+# ---------------------------------------------------------------------------
+RPC_PORT_OFFSET = 1000       # [M11] a node's RPC server listens on (message port + 1000)
+
+
+def build_scaled(n_nodes: int = 5, packet_loss_rate: float = 0.0, cpu_scale: float = 1.0, mem_scale: float = 1.0):
+    """Like build_nodes, for 3, 5, 7 or 9 nodes, with optional CPU / memory capacity scaling."""
+    if n_nodes < 3:
+        raise ValueError("need at least 3 nodes")
+    base = {s[0]: s for s in NODE_SPECS}
+    names = ["edge-1", "core-1", "cloud-1"] if n_nodes == 3 else [s[0] for s in NODE_SPECS]
+    specs = [base[n] for n in names]
+    for k in range(max(0, n_nodes - 5)):                       # extra edge nodes
+        idx = 3 + k
+        specs.append((f"edge-{idx}", "EDGE", "127.0.0.1", 9100 + idx, 8, 3072, 150, "priority", 10 + idx - 1 if idx > 2 else 10))
+    configs = []
+    for name, ntype, host, port, cpu, mem, bw, policy, eid in specs:
+        configs.append(NodeConfig(name, ntype, host, port, cpu * cpu_scale, mem * mem_scale, bw,
+                                  scheduling_policy=policy, packet_loss_rate=packet_loss_rate, election_id=eid,
+                                  services=SERVICES_BY_TYPE.get(ntype, ())))
+    peers = tuple((c.name, c.host, c.port + RPC_PORT_OFFSET, c.node_type) for c in configs)
+    for c in configs:
+        c.peers = peers
     return configs

@@ -17,16 +17,33 @@ ports after it finishes (which would make the NEXT script fail with
 "port already in use").
 """
 
+import os
+import shutil
 import time
 
 from common.node import start_node_process, wait_until_up
-from common.topology import build_nodes
+from common.topology import build_nodes, build_scaled
 
 
 class Cluster:
-    def __init__(self, packet_loss_rate: float = 0.0):
-        self.configs = {c.name: c for c in build_nodes(packet_loss_rate=packet_loss_rate)}
+    def __init__(self, packet_loss_rate: float = 0.0, n_nodes: int = None, cpu_scale: float = 1.0,
+                 mem_scale: float = 1.0, store_root: str = None):
+        # [M12] n_nodes / cpu_scale / mem_scale are used by the capstone sweeps; the default (None) is the
+        # standard 5-node topology exactly as in Milestones 1-10 (build_nodes), so nothing earlier changes.
+        if n_nodes is None and cpu_scale == 1.0 and mem_scale == 1.0:
+            cfgs = build_nodes(packet_loss_rate=packet_loss_rate)
+            from common.topology import RPC_PORT_OFFSET
+            peers = tuple((c.name, c.host, c.port + RPC_PORT_OFFSET, c.node_type) for c in cfgs)
+            for c in cfgs:
+                c.peers = peers
+        else:
+            cfgs = build_scaled(n_nodes or 5, packet_loss_rate, cpu_scale, mem_scale)
+        self.configs = {c.name: c for c in cfgs}
         self.procs = {}
+        self.store_root = store_root
+        if store_root:
+            for c in cfgs:
+                c.store_dir = os.path.join(store_root, c.name)
 
     # ---- addressing helpers -------------------------------------------------
     def addr(self, name):
@@ -62,6 +79,19 @@ class Cluster:
         self.procs[name] = start_node_process(cfg)
         wait_until_up(cfg.host, cfg.port, timeout=15)
         return time.time() - t0
+
+    def rpc_addr(self, name):
+        """[M11] (host, rpc_port) of a node's RPC server."""
+        from common.topology import RPC_PORT_OFFSET
+        c = self.configs[name]
+        return (c.host, c.port + RPC_PORT_OFFSET)
+
+    def wipe_storage(self, name=None):
+        """[M12] Delete a node's disk blocks (a DISK failure / a brand-new replacement node)."""
+        for n in ([name] if name else list(self.configs)):
+            d = self.configs[n].store_dir
+            if d and os.path.isdir(d):
+                shutil.rmtree(d, ignore_errors=True)
 
     def is_process_alive(self, name) -> bool:
         p = self.procs.get(name)

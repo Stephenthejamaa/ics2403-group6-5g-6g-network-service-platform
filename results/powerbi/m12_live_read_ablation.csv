@@ -1,0 +1,8 @@
+configuration,mean_ms,p50_ms,p95_ms,p99_ms,jitter_ms,reads,failed,served_at_edge_percent,served_on_this_node_percent,bytes_from_core_or_cloud_mb,namenode_lookups,meta_cache_hits
+"baseline: random placement, no caches",29.32,31.02,32.19,34.58,2.48,160,0,97.5,49.4,0.25,240,0
++ edge-aware placement,28.47,27.14,32.21,33.2,2.25,160,0,100.0,68.8,0.0,240,0
++ metadata cache only,3.56,5.41,6.28,8.66,2.48,160,0,97.5,49.4,0.25,12,228
++ edge block cache + metadata cache,0.97,0.92,1.39,2.91,0.38,160,0,100.0,100.0,0.0,12,228
++ adaptive replication (replica at the hot edge),4.34,0.98,26.68,31.36,7.36,160,0,100.0,68.8,0.0,24,216
+PROPOSED (adopted): placement + edge cache + metadata cache,0.89,0.88,1.22,1.75,0.21,160,0,100.0,100.0,0.0,12,228
+all four incl. adaptive replication (rejected),2.94,0.92,26.63,27.03,6.82,160,0,100.0,100.0,0.0,24,216
